@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('vouchers', function (Blueprint $t) {
+            $t->id();
+            $t->string('number')->unique();
+            $t->string('type', 20);
+            $t->foreignId('employee_id')->nullable()->constrained()->nullOnDelete();
+            $t->date('voucher_date');
+            $t->text('notes')->nullable();
+            $t->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            $t->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('vouchers');
+    }
+};
